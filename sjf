@@ -1,0 +1,25 @@
+import java.util.*;
+
+public class SJF {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int[] bt = new int[n];
+        int[] wt = new int[n];
+        int[] tat = new int[n];
+        int[] pid = new int[n];
+
+        System.out.println("Enter burst times:");
+        for (int i = 0; i < n; i++) {
+            System.out.print("P" + (i + 1) + ": ");
+            bt[i] = sc.nextInt();
+            pid[i] = i + 1;
+        }
+
+        // Sort processes by burst time
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (bt[i] > bt[j]) {
+                    int temp = bt
